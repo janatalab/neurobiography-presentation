@@ -1,4 +1,4 @@
-# autobio_select_fmri_v1.sce
+# neurobiography_fmri_v1_select.sce
 #
 # Runs autobio experiment in the scanner
 #
@@ -6,10 +6,11 @@
 # mysql database on atonal.
 #
 # 09/09/05 Petr Janata
+# 18Aug2014 PJ adapted from autobio_select_fmri_v2
 
 # Header variable definitions
-scenario = "autobio_select_fmri_v2";
-pcl_file = "autobio_select_fmri_v2.pcl";
+scenario = "neurobiography_fmri_v1_select";
+pcl_file = "neurobiography_fmri_v1_select.pcl";
 
 scenario_type = fMRI_emulation;  # fMRI_emulation, fMRI
 pulse_code = 255;  # id number for pulses

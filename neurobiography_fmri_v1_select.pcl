@@ -41,7 +41,7 @@ int max_onset_delay = min_onset_delay + int(4.0*TR*1000.0);  # in seconds
 int curr_start_delay;
 
 # define a Matlab workspace
-workspace matlab = new workspace("MatLab");
+preset workspace matlab = new workspace("MATLAB2012a", true);
 
 #
 # Subfunctions
@@ -96,7 +96,7 @@ status_caption.redraw();
 status.present();
 
 # construct the Matlab string that we'll use for getting all of our stimuli
-stim_select_str = "[wvf, wvf_fs, wvf_bps, stim_id]="+script_name+"('" + subid + "',"+string(nstims)+");";
+stim_select_str = "[wvf, wvf_fs, wvf_bps, stim_id]="+selection_mfile+"('" + subid + "',"+string(nstims)+");";
 term.print(stim_select_str);
 
 # call the Matlab script
@@ -147,23 +147,20 @@ begin
 		begin
 			# Present the query to the subject
 			if iq==1 then
-				make_affect_judgment.present();
-				qid = VALENCE_QID;
-			elseif iq==2 then
-				make_arousal_judgment.present();
-				qid = AROUSAL_QID;
-			elseif iq == 3 then
-				make_famil_judgment.present();
-				qid = FAMIL_QID;
-			elseif iq == 4 then
 				make_autobio_judgment.present();
 				qid = AUTOBIO_QID;
+			elseif iq==2 then
+				make_nostalgia_judgment.present();
+				qid = NOSTALGIA_QID;
+			elseif iq == 3 then
+				make_vividness_judgment.present();
+				qid = VIVIDNESS_QID;
+			elseif iq == 4 then
+				make_happy_judgment.present();
+				qid = HAPPY_QID;
 			elseif iq == 5 then
-				make_music_focus_judgment.present();
-				qid = MUSIC_FOCUS_QID;
-			elseif iq == 6 then
-				make_memory_focus_judgment.present();
-				qid = MEMORY_FOCUS_QID;
+				make_sad_judgment.present();
+				qid = SAD_QID;
 			end;
 			
 			# Get the response
