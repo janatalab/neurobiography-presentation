@@ -4,6 +4,8 @@
 # 03/13/06 PJ Adapted from autobio_select_fmri_v1.pcl
 # 04/18/14 PJ Adapted from autobio_select_fmri_v2.pcl
 
+int DEBUG = 1;
+
 # define variables
 string matstr; 
 string subid = logfile.subject();  # this needs to be set dynamically
@@ -34,6 +36,11 @@ int pulse_val = 0;
 double TR = 1.03;  # 1.03 is the TR for the multiband acquisition
 double rest_dur = 30.0;  # leading rest duration in seconds, 60
 double final_dur = 30.0;  # final rest duration in seconds, 30
+
+if DEBUG == 1 then
+	rest_dur = 6.0;
+end;
+
 int num_rest_pulses = int(rest_dur/TR);
 int num_final_pulses = int(final_dur/TR);
 
@@ -82,7 +89,7 @@ matlab.initialize();
 
 # run the script that initializes the session and makes certain that we've initialized this
 # subject in the database for this experiment
-matstr = "subid = '" + subid + "';";
+matstr = "presentation_subid = '" + subid + "';";
 matlab.run(matstr);
 matlab.run(initialization_mfile);
 
@@ -95,7 +102,7 @@ status_caption.redraw();
 status.present();
 
 # construct the Matlab string that we'll use for getting all of our stimuli
-stim_select_str = "[stim_id,wvf,img]="+selection_mfile+"(params,'" + subid + "');";
+stim_select_str = "[stim_id,wvf,img,wvf_fs,wvf_bps]="+selection_mfile+"(params,'" + subid + "');";
 term.print(stim_select_str);
 
 # Loop over the desired number of runs
@@ -142,11 +149,16 @@ begin
 			
 			# present the trial
 			play_music.present();
-		else
+		else			
 			# Photo trial
 			matlab.get_image_data("img", picture_data);
 			picture_event.set_event_code(stim_str);
+			
+			# Warn participant that photo is coming
+			photo_coming_cue.present();
+			
 			show_picture.set_start_delay(curr_start_delay);
+			
 			# present the trial
 			show_picture.present();
 		end;	
@@ -178,7 +190,7 @@ begin
 			# Get the response
 			response_data last = response_manager.last_response_data();
 			
-			# Set the Matlab workspace variables
+			# Set the Matlab workspace variables and write the data
 			write_resp2db(qid,last.button(),istim);
 			
 			# Run the Matlab command to insert the data into the database
@@ -215,6 +227,10 @@ begin
 	
 	irun = irun+1;
 end; # loop int irun=1 until irun > nruns
+
+# Close the session in the session table
+matstr = "neurobiography_fmri_close_session";
+matlab.run(matstr);
 
 status_caption.set_caption("Finished with experiment\nShutting down Matlab engine");
 status_caption.redraw();

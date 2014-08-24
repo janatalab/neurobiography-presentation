@@ -61,13 +61,16 @@ sound {wavefile { filename = "nostalgic.wav";}; attenuation=$cue_attenuation;} n
 sound {wavefile { filename = "happy.wav";}; attenuation=$cue_attenuation;} happy_snd;
 sound {wavefile { filename = "sad.wav";}; attenuation=$cue_attenuation;} sad_snd;
 sound {wavefile { filename = "vividness.wav";}; attenuation=$cue_attenuation;} vivid_snd;
-sound {wavefile { filename = "freq_remember.wav";}; attenuation=$cue_attenuation;} freq_remember_snd;
-sound {wavefile { filename = "num_memories.wav";}; attenuation=$cue_attenuation;} num_memories_snd;
+sound {wavefile { filename = "frequently_remembered.wav";}; attenuation=$cue_attenuation;} freq_remember_snd;
+sound {wavefile { filename = "number_of_memories.wav";}; attenuation=$cue_attenuation;} num_memories_snd;
+sound {wavefile { filename = "eyes_closed.wav";}; attenuation=$cue_attenuation;} eyes_closed_snd;
+sound {wavefile { filename = "eyes_open.wav";}; attenuation=$cue_attenuation;} eyes_open_snd;
+sound {wavefile { filename = "photo_coming.wav";}; attenuation=$cue_attenuation;} photo_coming_snd;
 sound {wavefile { filename = "ok.wav";}; attenuation=$cue_attenuation;} ok_snd;
 sound {wavefile { filename = "music_done.wav";}; attenuation=$cue_attenuation;} music_done_snd;
 
 # Create the placeholder for the picture
-picture {bitmap {filename = "default.jpg"; preload=false;} picture_data; x=0; y=0;} picture_stim;
+picture {bitmap {filename = ""; preload=false;} picture_data; x=0; y=0;} picture_stim;
 
 # Define the basic trial types for playing music and showing pictures
 trial {
@@ -242,6 +245,15 @@ trial
 		response_active = true;
 	};	
 } make_num_memories_judgment;
+
+trial
+{
+	trial_type = fixed;
+	trial_duration = 2000;
+
+	sound photo_coming_snd;
+	time = 0;	
+} photo_coming_cue;
 
 trial
 {
