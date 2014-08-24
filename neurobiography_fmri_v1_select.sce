@@ -14,7 +14,7 @@ pcl_file = "neurobiography_fmri_v1_select.pcl";
 
 scenario_type = fMRI_emulation;  # fMRI_emulation, fMRI
 pulse_code = 255;  # id number for pulses
-scan_period = 2500;  # TR in msec -- if changing, make sure it is also modified in PCL file
+scan_period = 1030;  # TR in msec -- if changing, make sure it is also modified in PCL file
 pulses_per_scan = 1;
 
 response_logging = log_all;
@@ -50,42 +50,60 @@ picture
 } stim_info;
 
 # Set various parameters
-$sample_duration = 31000;  # duration of musical excerpts = 31000 
+$sample_duration = 30000;  # duration of musical excerpts = 31000 
 $cue_attenuation = 0.0;
 
 # Define some basic sounds we'll be using
 # The music_stim will be determined dynamically via PCL and the Matlab interface
 sound {wavefile { filename = "low_note_harm.wav"; preload=false; } music_wvf; attenuation=0.0;} music_stim;
-sound {wavefile { filename = "autobiographical.wav";}; attenuation=$cue_attenuation;} autobio_snd;
-sound {wavefile { filename = "pleasantness.wav";}; attenuation=$cue_attenuation;} affect_snd;
-sound {wavefile { filename = "aroused.wav";}; attenuation=$cue_attenuation;} aroused_snd;
-sound {wavefile { filename = "familiarity.wav";}; attenuation=$cue_attenuation;} famil_snd;
-sound {wavefile { filename = "memory_focus.wav";}; attenuation=$cue_attenuation;} memory_focus_snd;
-sound {wavefile { filename = "music_focus.wav";}; attenuation=$cue_attenuation;} music_focus_snd;
+
+sound {wavefile { filename = "nostalgic.wav";}; attenuation=$cue_attenuation;} nostalgia_snd;
+sound {wavefile { filename = "happy.wav";}; attenuation=$cue_attenuation;} happy_snd;
+sound {wavefile { filename = "sad.wav";}; attenuation=$cue_attenuation;} sad_snd;
+sound {wavefile { filename = "vividness.wav";}; attenuation=$cue_attenuation;} vivid_snd;
+sound {wavefile { filename = "freq_remember.wav";}; attenuation=$cue_attenuation;} freq_remember_snd;
+sound {wavefile { filename = "num_memories.wav";}; attenuation=$cue_attenuation;} num_memories_snd;
 sound {wavefile { filename = "ok.wav";}; attenuation=$cue_attenuation;} ok_snd;
 sound {wavefile { filename = "music_done.wav";}; attenuation=$cue_attenuation;} music_done_snd;
 
+# Create the placeholder for the picture
+picture {bitmap {filename = "default.jpg"; preload=false;} picture_data; x=0; y=0;} picture_stim;
 
-# Define the basic trial type
+# Define the basic trial types for playing music and showing pictures
 trial {
    trial_type = fixed;
    trial_duration = $sample_duration;
    start_delay = 0;
    
-   picture stim_info;
+   # picture stim_info;
    
    # play the stimulus
    stimulus_event {
      sound music_stim;    
      code = ""; 
-   } stim;
+   } music_event;
 } play_music;
 
+trial {
+   trial_type = fixed;
+   trial_duration = $sample_duration;
+   start_delay = 0;
+   
+   # picture stim_info;
+   
+   # play the stimulus
+   stimulus_event {
+     picture picture_stim;    
+     code = ""; 
+   } picture_event;
+} show_picture;
+
+# Define the trial types associated with the post-stimulus judgments
 trial
 {
 	trial_type = specific_response;
 	trial_duration = forever;
-	terminator_button = 3,5;
+	terminator_button = 2,3,4,5,6;
 	
 	start_delay = $stim_judge_delay;
 	
@@ -93,17 +111,17 @@ trial
 	{
 		text
 		{
-			caption="Familiarity";
+			caption="Nostalgia";
 		};
 		x=0; y=0;
 	};
 	
 	stimulus_event {
-		sound famil_snd;
-		code = "famil_cue";
+		sound nostalgia_snd;
+		code = "nostalgia_cue";
 		response_active = true;
 	};	
-} make_famil_judgment;
+} make_nostalgia_judgment;
 
 trial
 {
@@ -117,17 +135,17 @@ trial
 	{
 		text
 		{
-			caption="Pleasantness";
+			caption="Happy";
 		};
 		x=0; y=0;
 	};
 	
 	stimulus_event {
-		sound affect_snd;
-		code = "affect_cue";
+		sound happy_snd;
+		code = "happy_cue";
 		response_active = true;
 	};	
-} make_affect_judgment;
+} make_happy_judgment;
 
 trial
 {
@@ -141,17 +159,65 @@ trial
 	{
 		text
 		{
-			caption="Aroused";
+			caption="Sad";
 		};
 		x=0; y=0;
 	};
 	
 	stimulus_event {
-		sound aroused_snd;
-		code = "aroused_cue";
+		sound sad_snd;
+		code = "sad_cue";
 		response_active = true;
 	};	
-} make_arousal_judgment;
+} make_sad_judgment;
+
+trial
+{
+	trial_type = specific_response;
+	trial_duration = forever;
+	terminator_button = 2,3,4,5,6;
+	
+	start_delay = $stim_judge_delay;
+	
+	picture
+	{
+		text
+		{
+			caption="Vividness";
+		};
+		x=0; y=0;
+	};
+	
+	stimulus_event {
+		sound vivid_snd;
+		code = "vividness_cue";
+		response_active = true;
+	};	
+} make_vividness_judgment;
+
+trial
+{
+	trial_type = specific_response;
+	trial_duration = forever;
+	terminator_button = 2,3,4,5,6;
+	
+	start_delay = $stim_judge_delay;
+	
+	picture
+	{
+		text
+		{
+			caption="Frequently Remembered";
+		};
+		x=0; y=0;
+	};
+	
+	stimulus_event {
+		sound freq_remember_snd;
+		code = "freq_remember_cue";
+		response_active = true;
+	};	
+} make_freq_remember_judgment;
 
 trial
 {
@@ -165,65 +231,17 @@ trial
 	{
 		text
 		{
-			caption="Autobiographical";
+			caption="#Memories";
 		};
 		x=0; y=0;
 	};
 	
 	stimulus_event {
-		sound autobio_snd;
-		code = "autobio_cue";
+		sound num_memories_snd;
+		code = "num_memories_cue";
 		response_active = true;
 	};	
-} make_autobio_judgment;
-
-trial
-{
-	trial_type = specific_response;
-	trial_duration = forever;
-	terminator_button = 2,3,4,5,6;
-	
-	start_delay = $stim_judge_delay;
-	
-	picture
-	{
-		text
-		{
-			caption="Music Focus";
-		};
-		x=0; y=0;
-	};
-	
-	stimulus_event {
-		sound music_focus_snd;
-		code = "music_focus_cue";
-		response_active = true;
-	};	
-} make_music_focus_judgment;
-
-trial
-{
-	trial_type = specific_response;
-	trial_duration = forever;
-	terminator_button = 2,3,4,5,6;
-	
-	start_delay = $stim_judge_delay;
-	
-	picture
-	{
-		text
-		{
-			caption="Memory Focus";
-		};
-		x=0; y=0;
-	};
-	
-	stimulus_event {
-		sound memory_focus_snd;
-		code = "memory_focus_cue";
-		response_active = true;
-	};	
-} make_memory_focus_judgment;
+} make_num_memories_judgment;
 
 trial
 {

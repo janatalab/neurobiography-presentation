@@ -34,7 +34,7 @@
 <lfn></lfn>
 </docs>
 <dp_list></dp_list>
-<dsd>C:\Users\janatalab\Documents\svn\private\presentation\stimuli</dsd>
+<dsd>E:\neurobiography_fmri_v1\cue_sounds</dsd>
 <dxv>6</dxv>
 <efs>
 <filename>C:\Users\janatalab\Documents\svn\private\presentation\neurobiography\test_music_volume.sce</filename>
@@ -126,9 +126,25 @@
 <pindex>2</pindex>
 <ui>0</ui>
 </chan>
+<chan>
+<dsdi>0</dsdi>
+<dsi>2</dsi>
+<dsn>interrupt only</dsn>
+<dst>1</dst>
+<il>0</il>
+<iv>0</iv>
+<ivm>0</ivm>
+<mask></mask>
+<name>tim_trio</name>
+<piai>LPT1</piai>
+<pian>Parallel Port</pian>
+<pihpn>LPT1</pihpn>
+<pindex>2</pindex>
+<ui>1</ui>
+</chan>
 </ip_chans>
 <isb>10000</isb>
-<lfd>C:\Users\janatalab\Documents\svn\private\presentation\neurobiography\logfiles</lfd>
+<lfd>E:\neurobiography_fmri_v1\logs</lfd>
 <lnb>2</lnb>
 <lno>3</lno>
 <log>
@@ -139,7 +155,7 @@
 <set_def_file></set_def_file>
 <stimulus_list>0</stimulus_list>
 <subject_id>01ttf70011</subject_id>
-<subject_id_pol>2</subject_id_pol>
+<subject_id_pol>1</subject_id_pol>
 <video_list>0</video_list>
 <warnings>1</warnings>
 </log>
@@ -152,7 +168,12 @@
 <one_processor>2</one_processor>
 <oports></oports>
 <out_encrypt_key></out_encrypt_key>
-<pi_list></pi_list>
+<pi_list>
+<ip>
+<cn>tim_trio</cn>
+<lc>1</lc>
+</ip>
+</pi_list>
 <port_devices>
 <device>
 <parameters>
@@ -361,6 +382,25 @@
 <sfn>C:\Users\janatalab\Documents\svn\private\presentation\neurobiography\test_music_volume.sce</sfn>
 </sce>
 <sce>
+<idv>
+<device_type>3</device_type>
+<dx_device_type>19</dx_device_type>
+<ibn>Space</ibn>
+<ibn>Q</ibn>
+<ibn>W</ibn>
+<ibn>E</ibn>
+<ibn>R</ibn>
+<ibn>T</ibn>
+<ibn>S</ibn>
+<idn>Keyboard</idn>
+<offset>57</offset>
+<offset>16</offset>
+<offset>17</offset>
+<offset>18</offset>
+<offset>19</offset>
+<offset>20</offset>
+<offset>31</offset>
+</idv>
 <sfn>C:\Users\janatalab\Documents\svn\private\presentation\neurobiography\neurobiography_fmri_v1_select.sce</sfn>
 </sce>
 <sct>
@@ -421,9 +461,9 @@
 <swp>1</swp>
 <text_encoding>single_byte</text_encoding>
 <trigger_mode>
-<cn>trigger channel</cn>
+<cn>tim_trio</cn>
 <m>0</m>
-<v>2</v>
+<v>1</v>
 <vt>0</vt>
 </trigger_mode>
 <udt>0</udt>

@@ -33,7 +33,7 @@ picture
 } stim_info;
 
 # Set various parameters
-$sample_duration = 31000;  # duration of musical excerpts = 31000 
+$sample_duration = 30000;  # duration of musical excerpts = 31000 
 
 # Define some basic sounds we'll be using
 # The music_stim will be determined dynamically via PCL and the Matlab interface

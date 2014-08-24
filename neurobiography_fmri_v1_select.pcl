@@ -12,32 +12,34 @@ string resp_code_str;
 string stim_select_str;
 
 string initialization_mfile = "neurobiography_fmri_init_session_v1";
-string selection_mfile = "neurobiography_fmri_v1_select";
+string selection_mfile = "neurobiography_fmri_v1_select_stim";
 
 # Specify the Ensemble question IDs
 int qid;
-int AUTOBIO_QID = 759; 
-int NOSTALGIA_QID = 862;
-int VIVIDNESS_QID = 1182;
+int NOSTALGIA_QID = 1282;
 int HAPPY_QID = 843;
 int SAD_QID = 844; 
-int num_quest = 5;  # number of questions we are asking after each stim
+int VIVIDNESS_QID = 1182;
+int FREQ_REMEMBER_QID = 989;
+int NUM_MEMORIES_QID = 986;
+int num_quest = 6;  # number of questions we are asking after each stim
 
 int nstims;  # 30
-int nruns = 2;
-int nstims_per_run = 2;  # 15
+int nruns = 1;
+int nstims_per_run = 24;  # 15
 int stim_id;
+int currTrialIsPhoto = 0;
 
 int pulse_val = 0;
 double TR = 1.03;  # 1.03 is the TR for the multiband acquisition
-double rest_dur = 10.0;  # leading rest duration in seconds, 60
-double final_dur = 16.0;  # final rest duration in seconds, 30
+double rest_dur = 30.0;  # leading rest duration in seconds, 60
+double final_dur = 30.0;  # final rest duration in seconds, 30
 int num_rest_pulses = int(rest_dur/TR);
 int num_final_pulses = int(final_dur/TR);
 
 # inter-trial interval timing
 int min_onset_delay = int(2.0*1000.0);  # delay in msec
-int max_onset_delay = min_onset_delay + int(4.0*TR*1000.0);  # in seconds
+int max_onset_delay = min_onset_delay + int(6.0*TR*1000.0);  # in seconds
 int curr_start_delay;
 
 # define a Matlab workspace
@@ -63,10 +65,7 @@ begin
 	
 	# write the current response button value. These will be mapped to the proper enum
 	# value in the matlab script
-#	matstr = "curr_resp_code = '" + curr_resp + "';";
-#	matlab.run(matstr);
-	matlab.set_variable("curr_resp_code", curr_resp_button);
-	
+	matlab.set_variable("curr_resp_code", curr_resp_button);	
 	matlab.set_variable("trial_idx", curr_trial_idx);
 end;
 
@@ -91,16 +90,13 @@ nstims = nruns*nstims_per_run;
 
 # Now we have to initialize the Matlab script, which basically means selecting the 
 # stimuli we are going to use and converting them to WAV files.
-status_caption.set_caption("Selecting and converting "+string(nstims)+" stimuli\nSubject: "+subid);
+status_caption.set_caption("Plan to present "+string(nstims)+" stimuli\nSubject: "+subid);
 status_caption.redraw();
 status.present();
 
 # construct the Matlab string that we'll use for getting all of our stimuli
-stim_select_str = "[wvf, wvf_fs, wvf_bps, stim_id]="+selection_mfile+"('" + subid + "',"+string(nstims)+");";
+stim_select_str = "[stim_id,wvf,img]="+selection_mfile+"(params,'" + subid + "');";
 term.print(stim_select_str);
-
-# call the Matlab script
-matlab.run(stim_select_str);
 
 # Loop over the desired number of runs
 loop int irun=1 until irun > nruns
@@ -122,45 +118,61 @@ begin
 		
 		# call the Matlab script
 		matlab.run(stim_select_str);
-	
-		# assign the stimulus waveform
-		matlab.get_wave_data("wvf", music_wvf);
 		
 		# get the stimulus ID and assign it to the trial code
 		stim_id = matlab.get_int_variable("stim_id");
-		stim_str = string(stim_id);
+		stim_str = string(stim_id);	
 		
-		# set some informational strings
-		stim.set_event_code(stim_str);
+		# set some informational strings	
 		stim_info_caption.set_caption(stim_str);
-		stim_info_caption.redraw();
-		
+		stim_info_caption.redraw();	
+	
 		# set the onset time of this trial
-		curr_start_delay = random(min_onset_delay, max_onset_delay);
-		play_music.set_start_delay(curr_start_delay);
+		curr_start_delay = random(min_onset_delay, max_onset_delay);		
 		
-		# present the trial
-		play_music.present();
+		# Determine whether this is a photo trial or music trial
+		currTrialIsPhoto = matlab.get_int_variable("currTrialIsPhoto");
+	
+		if currTrialIsPhoto == 0 then
+			# Music trial
+			# assign the stimulus waveform
+			matlab.get_wave_data("wvf", music_wvf);
+			music_event.set_event_code(stim_str);
+			play_music.set_start_delay(curr_start_delay);
+			
+			# present the trial
+			play_music.present();
+		else
+			# Photo trial
+			matlab.get_image_data("img", picture_data);
+			picture_event.set_event_code(stim_str);
+			show_picture.set_start_delay(curr_start_delay);
+			# present the trial
+			show_picture.present();
+		end;	
 		
 		# get responses and write them to the database	
 		loop int iq=1 until iq > num_quest
 		begin
 			# Present the query to the subject
 			if iq==1 then
-				make_autobio_judgment.present();
-				qid = AUTOBIO_QID;
-			elseif iq==2 then
 				make_nostalgia_judgment.present();
 				qid = NOSTALGIA_QID;
-			elseif iq == 3 then
-				make_vividness_judgment.present();
-				qid = VIVIDNESS_QID;
-			elseif iq == 4 then
+			elseif iq==2 then
 				make_happy_judgment.present();
 				qid = HAPPY_QID;
-			elseif iq == 5 then
+			elseif iq == 3 then
 				make_sad_judgment.present();
 				qid = SAD_QID;
+			elseif iq == 4 then
+				make_vividness_judgment.present();
+				qid = VIVIDNESS_QID;
+			elseif iq == 5 then
+				make_freq_remember_judgment.present();
+				qid = FREQ_REMEMBER_QID;
+			elseif iq == 6 then
+				make_num_memories_judgment.present();
+				qid = NUM_MEMORIES_QID;				
 			end;
 			
 			# Get the response
