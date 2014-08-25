@@ -12,7 +12,7 @@
 scenario = "neurobiography_fmri_v1_select";
 pcl_file = "neurobiography_fmri_v1_select.pcl";
 
-scenario_type = fMRI_emulation;  # fMRI_emulation, fMRI
+scenario_type = fMRI;  # fMRI_emulation, fMRI
 pulse_code = 255;  # id number for pulses
 scan_period = 1030;  # TR in msec -- if changing, make sure it is also modified in PCL file
 pulses_per_scan = 1;
@@ -70,7 +70,7 @@ sound {wavefile { filename = "ok.wav";}; attenuation=$cue_attenuation;} ok_snd;
 sound {wavefile { filename = "music_done.wav";}; attenuation=$cue_attenuation;} music_done_snd;
 
 # Create the placeholder for the picture
-picture {bitmap {filename = ""; preload=false;} picture_data; x=0; y=0;} picture_stim;
+picture {bitmap {filename = "default.jpg"; preload=false;} picture_data; x=0; y=0;} picture_stim;
 
 # Define the basic trial types for playing music and showing pictures
 trial {
@@ -249,7 +249,7 @@ trial
 trial
 {
 	trial_type = fixed;
-	trial_duration = 2000;
+	trial_duration = stimuli_length;
 
 	sound photo_coming_snd;
 	time = 0;	

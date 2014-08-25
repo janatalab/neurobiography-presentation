@@ -4,7 +4,9 @@
 # 03/13/06 PJ Adapted from autobio_select_fmri_v1.pcl
 # 04/18/14 PJ Adapted from autobio_select_fmri_v2.pcl
 
-int DEBUG = 1;
+int DEBUG = 0;
+int DEBUG_PHOTOS = 0;
+int TRY_SCALING_PHOTOS = 0;
 
 # define variables
 string matstr; 
@@ -28,9 +30,15 @@ int num_quest = 6;  # number of questions we are asking after each stim
 
 int nstims;  # 30
 int nruns = 1;
-int nstims_per_run = 24;  # 15
+int nstims_per_run = 12;  # 15
 int stim_id;
+
 int currTrialIsPhoto = 0;
+double img_height;
+double img_width;
+double MAX_HEIGHT = 900.0;
+double MAX_WIDTH = 1200.0;
+double scale_factor = 1.0;
 
 int pulse_val = 0;
 double TR = 1.03;  # 1.03 is the TR for the multiband acquisition
@@ -48,6 +56,7 @@ int num_final_pulses = int(final_dur/TR);
 int min_onset_delay = int(2.0*1000.0);  # delay in msec
 int max_onset_delay = min_onset_delay + int(6.0*TR*1000.0);  # in seconds
 int curr_start_delay;
+int pre_poststim_delay = 2500;
 
 # define a Matlab workspace
 preset workspace matlab = new workspace("MATLAB2012a", true);
@@ -102,7 +111,7 @@ status_caption.redraw();
 status.present();
 
 # construct the Matlab string that we'll use for getting all of our stimuli
-stim_select_str = "[stim_id,wvf,img,wvf_fs,wvf_bps]="+selection_mfile+"(params,'" + subid + "');";
+stim_select_str = "[stim_id,wvf,img,wvf_fs,wvf_bps,height,width]="+selection_mfile+"(params,'" + subid + "');";
 term.print(stim_select_str);
 
 # Loop over the desired number of runs
@@ -141,6 +150,10 @@ begin
 		currTrialIsPhoto = matlab.get_int_variable("currTrialIsPhoto");
 	
 		if currTrialIsPhoto == 0 then
+			if DEBUG_PHOTOS == 1 then
+				istim = istim+1;
+				continue
+			end;
 			# Music trial
 			# assign the stimulus waveform
 			matlab.get_wave_data("wvf", music_wvf);
@@ -151,13 +164,30 @@ begin
 			play_music.present();
 		else			
 			# Photo trial
+			
+			if TRY_SCALING_PHOTOS == 1 then
+				# Get the height and the width
+				img_height = matlab.get_double_variable("height");
+				img_width = matlab.get_double_variable("width");
+				
+				if img_height > img_width then
+					scale_factor = MAX_HEIGHT/img_height;
+				else
+					scale_factor = MAX_WIDTH/img_width;
+				end;
+				picture_data.set_load_size(0.0,0.0,scale_factor);
+				picture_data.load();
+			
+			end;
+			
+			# Load the image data
 			matlab.get_image_data("img", picture_data);
 			picture_event.set_event_code(stim_str);
 			
 			# Warn participant that photo is coming
 			photo_coming_cue.present();
 			
-			show_picture.set_start_delay(curr_start_delay);
+			show_picture.set_start_delay(curr_start_delay-1000);
 			
 			# present the trial
 			show_picture.present();
@@ -168,6 +198,7 @@ begin
 		begin
 			# Present the query to the subject
 			if iq==1 then
+				make_nostalgia_judgment.set_start_delay(pre_poststim_delay);
 				make_nostalgia_judgment.present();
 				qid = NOSTALGIA_QID;
 			elseif iq==2 then
