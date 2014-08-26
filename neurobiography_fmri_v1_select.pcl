@@ -29,9 +29,12 @@ int NUM_MEMORIES_QID = 986;
 int num_quest = 6;  # number of questions we are asking after each stim
 
 int nstims;  # 30
-int nruns = 1;
+int nruns = 2;
 int nstims_per_run = 12;  # 15
+int stims_btwn_breaks = 6;
+int num_stims_since_last_break = 0;
 int stim_id;
+int istim = 0;;
 
 int currTrialIsPhoto = 0;
 double img_height;
@@ -41,7 +44,9 @@ double MAX_WIDTH = 1200.0;
 double scale_factor = 1.0;
 
 int pulse_val = 0;
+int num_scan_volumes = 300;  # 1560=26.78 minutes which should be enough for a set of 24 trials
 double TR = 1.03;  # 1.03 is the TR for the multiband acquisition
+double normative_time_per_trial = 60.0;
 double rest_dur = 30.0;  # leading rest duration in seconds, 60
 double final_dur = 30.0;  # final rest duration in seconds, 30
 
@@ -94,21 +99,15 @@ status.present();
 
 matlab.initialize();
 
-#move_to_next.present();
-
 # run the script that initializes the session and makes certain that we've initialized this
 # subject in the database for this experiment
 matstr = "presentation_subid = '" + subid + "';";
+term.print(matstr);
 matlab.run(matstr);
+
+# Initialize the stimulus selection session
+term.print(initialization_mfile);
 matlab.run(initialization_mfile);
-
-nstims = nruns*nstims_per_run;
-
-# Now we have to initialize the Matlab script, which basically means selecting the 
-# stimuli we are going to use and converting them to WAV files.
-status_caption.set_caption("Plan to present "+string(nstims)+" stimuli\nSubject: "+subid);
-status_caption.redraw();
-status.present();
 
 # construct the Matlab string that we'll use for getting all of our stimuli
 stim_select_str = "[stim_id,wvf,img,wvf_fs,wvf_bps,height,width]="+selection_mfile+"(params,'" + subid + "');";
@@ -129,8 +128,19 @@ begin
 			status.present();
 	end; 
 	
-	loop int istim=1 until istim > nstims_per_run
+#	loop int istim=1 until istim > nstims_per_run
+	# Keep presenting stimuli until we are about to run out of time
+	loop until pulse_manager.main_pulse_count() > start_pulse_val + int(TR*double(num_scan_volumes)-(rest_dur+normative_time_per_trial))
 	begin	
+		if num_stims_since_last_break >= stims_btwn_breaks then
+			rest_period.set_duration(int(rest_dur-1.0)*1000);
+			rest_period.present();
+			num_stims_since_last_break = 0;
+		end;
+		
+		# Increment the stimulus count
+		num_stims_since_last_break = num_stims_since_last_break + 1;
+		istim = istim+1; # overall stimulus tally
 		
 		# call the Matlab script
 		matlab.run(stim_select_str);
@@ -151,7 +161,6 @@ begin
 	
 		if currTrialIsPhoto == 0 then
 			if DEBUG_PHOTOS == 1 then
-				istim = istim+1;
 				continue
 			end;
 			# Music trial
@@ -191,6 +200,9 @@ begin
 			
 			# present the trial
 			show_picture.present();
+			
+			# Remind participant to close eyes
+			eyes_closed_cue.present()
 		end;	
 		
 		# get responses and write them to the database	
@@ -238,7 +250,8 @@ begin
 		status.present();
 
 		istim=istim+1;
-	end;  # loop int istim=1 until istim > nstims_per_run
+	end; # until pulse_manager.main_pulse_count() > int(TR*double(num_scan_volumes)-(rest_dur+normative_time_per_trial))
+	#end;  # loop int istim=1 until istim > nstims_per_run
 	
 	music_done.present();
 	
@@ -247,15 +260,19 @@ begin
 	status.present();
 	
 	# Wait a desired amount of time before announcing that the run is over
-	start_pulse_val = pulse_manager.main_pulse_count();
-	loop until pulse_val >= (num_final_pulses+start_pulse_val) begin
+	loop until pulse_val >= (start_pulse_val + num_scan_volumes) begin
 			pulse_val = pulse_manager.main_pulse_count();  
 	end;
-	
-	move_on_caption.set_caption("Run "+string(irun)+" is finished.\nSTOP SCANNER AND PHYSIOLOGICAL DATA COLLECTION");
+		
+	move_on_caption.set_caption("Hit space bar to begin next run, or f to finish");
 	move_on_caption.redraw();
+
 	move_to_next.present();
-	
+	response_data last = response_manager.last_response_data();
+	if last.button() == 8 then
+		break;
+	end;
+
 	irun = irun+1;
 end; # loop int irun=1 until irun > nruns
 

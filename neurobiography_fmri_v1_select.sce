@@ -12,14 +12,14 @@
 scenario = "neurobiography_fmri_v1_select";
 pcl_file = "neurobiography_fmri_v1_select.pcl";
 
-scenario_type = fMRI;  # fMRI_emulation, fMRI
+scenario_type = fMRI_emulation;  # fMRI_emulation, fMRI
 pulse_code = 255;  # id number for pulses
 scan_period = 1030;  # TR in msec -- if changing, make sure it is also modified in PCL file
 pulses_per_scan = 1;
 
 response_logging = log_all;
-active_buttons = 7;
-button_codes = 1,101,102,103,104,105,50;
+active_buttons = 8;
+button_codes = 1,101,102,103,104,105,50,60;
 
 response_matching = simple_matching;
 
@@ -31,6 +31,7 @@ $middle_l = 4;
 $index_l = 5;
 $thumb_l = 6;
 $start = 7;
+$finish = 8;
 
 # Global sound parameters
 $stim_judge_delay = 1000;
@@ -226,7 +227,7 @@ trial
 {
 	trial_type = specific_response;
 	trial_duration = forever;
-	terminator_button = 3,4,5;
+	terminator_button = 2,3,4,5;
 	
 	start_delay = $stim_judge_delay;
 	
@@ -258,6 +259,25 @@ trial
 trial
 {
 	trial_type = fixed;
+	trial_duration = stimuli_length;
+	start_delay = 100;
+	sound eyes_closed_snd;
+	time = 0;
+} eyes_closed_cue;
+
+trial
+{
+	trial_type = fixed;
+	trial_duration = 29000;
+	start_delay = 1000;
+	sound eyes_closed_snd;
+	time = 0;
+} rest_period;
+
+
+trial
+{
+	trial_type = fixed;
 	trial_duration = 1000;
 
 	sound ok_snd;
@@ -274,12 +294,13 @@ trial
 } music_done;
 
 trial {
-   trial_type = first_response;
+   trial_type = specific_response;
+   terminator_button = $space, $finish;
    trial_duration = forever;  
    
    picture{
       text{
-         caption = "Hit space to begin the experiment";
+         caption = "Hit space to begin the run";
       } move_on_caption;
       x=0; y=0;
    };  

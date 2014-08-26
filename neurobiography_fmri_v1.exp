@@ -1,5 +1,5 @@
 <ver>17</ver>
-<efn>F:\svn\private\presentation\neurobiography\neurobiography_fmri_v1.exp</efn>
+<efn>C:\Users\janatalab\Documents\svn\private\presentation\neurobiography\neurobiography_fmri_v1.exp</efn>
 <author></author>
 <con>
 <pause>P</pause>
@@ -34,12 +34,12 @@
 <lfn></lfn>
 </docs>
 <dp_list></dp_list>
-<dsd>F:\neurobiography_fmri_v1\cue_sounds</dsd>
+<dsd>E:\neurobiography_fmri_v1\cue_sounds</dsd>
 <dxv>6</dxv>
 <efs>
-<filename>F:\svn\private\presentation\neurobiography\test_music_volume.sce</filename>
-<filename>F:\svn\private\presentation\neurobiography\neurobiography_fmri_v1_select.sce</filename>
-<filename>F:\svn\private\presentation\neurobiography\neurobiography_fmri_v1_select.pcl</filename>
+<filename>C:\Users\janatalab\Documents\svn\private\presentation\neurobiography\test_music_volume.sce</filename>
+<filename>C:\Users\janatalab\Documents\svn\private\presentation\neurobiography\neurobiography_fmri_v1_select.sce</filename>
+<filename>C:\Users\janatalab\Documents\svn\private\presentation\neurobiography\neurobiography_fmri_v1_select.pcl</filename>
 </efs>
 <exclusive_mouse>1</exclusive_mouse>
 <exp_version></exp_version>
@@ -144,7 +144,7 @@
 </chan>
 </ip_chans>
 <isb>10000</isb>
-<lfd>F:\neurobiography_fmri_v1\logs</lfd>
+<lfd>E:\neurobiography_fmri_v1\logs</lfd>
 <lnb>2</lnb>
 <lno>3</lno>
 <log>
@@ -205,9 +205,9 @@
 <spr></spr>
 <sps></sps>
 </parameters>
-<piai>COM3</piai>
+<piai>COM2</piai>
 <pian>Serial Port</pian>
-<pihpn>COM3</pihpn>
+<pihpn>COM2</pihpn>
 </device>
 </port_devices>
 <rdl>
@@ -264,21 +264,6 @@
 <name>HID Keyboard Device</name>
 </device>
 <device>
-<device_type>3</device_type>
-<dx_device_type>0</dx_device_type>
-<name>HID Keyboard Device 1</name>
-</device>
-<device>
-<device_type>3</device_type>
-<dx_device_type>0</dx_device_type>
-<name>HID Keyboard Device 2</name>
-</device>
-<device>
-<device_type>3</device_type>
-<dx_device_type>0</dx_device_type>
-<name>HID Keyboard Device 3</name>
-</device>
-<device>
 <abs_axis>
 <dead_zone>0</dead_zone>
 <max>1000</max>
@@ -321,19 +306,23 @@
 <name>HID-compliant mouse</name>
 </device>
 <device>
-<device_type>4</device_type>
-<dx_device_type>17</dx_device_type>
-<name>Dell USB Keyboard Hub</name>
-</device>
-<device>
-<device_type>4</device_type>
-<dx_device_type>17</dx_device_type>
-<name>Dell USB Keyboard Hub 1</name>
-</device>
-<device>
-<device_type>4</device_type>
-<dx_device_type>17</dx_device_type>
-<name>Dell USB Keyboard Hub 2</name>
+<axis>
+<dead_zone>0</dead_zone>
+<max>1000</max>
+<min>-1000</min>
+<name>X Axis</name>
+<saturation>1</saturation>
+</axis>
+<axis>
+<dead_zone>0</dead_zone>
+<max>1000</max>
+<min>-1000</min>
+<name>Y Axis</name>
+<saturation>1</saturation>
+</axis>
+<device_type>1</device_type>
+<dx_device_type>20</dx_device_type>
+<name>Galy USB Joystick</name>
 </device>
 <device>
 <device_type>9</device_type>
@@ -397,7 +386,7 @@
 <idn>Keyboard</idn>
 <offset>57</offset>
 </idv>
-<sfn>F:\svn\private\presentation\neurobiography\test_music_volume.sce</sfn>
+<sfn>C:\Users\janatalab\Documents\svn\private\presentation\neurobiography\test_music_volume.sce</sfn>
 </sce>
 <sce>
 <idv>
@@ -410,6 +399,7 @@
 <ibn>4</ibn>
 <ibn>5</ibn>
 <ibn>S</ibn>
+<ibn>F</ibn>
 <idn>Keyboard</idn>
 <offset>57</offset>
 <offset>2</offset>
@@ -418,8 +408,9 @@
 <offset>5</offset>
 <offset>6</offset>
 <offset>31</offset>
+<offset>33</offset>
 </idv>
-<sfn>F:\svn\private\presentation\neurobiography\neurobiography_fmri_v1_select.sce</sfn>
+<sfn>C:\Users\janatalab\Documents\svn\private\presentation\neurobiography\neurobiography_fmri_v1_select.sce</sfn>
 </sce>
 <sct>
 <capture_device>
@@ -456,7 +447,7 @@
 <rewind_distance>9.99999986991104</rewind_distance>
 <side_speakers>1</side_speakers>
 </sde>
-<sdv>Digital out 1-2 (Echo3G)</sdv>
+<sdv>Primary Sound Driver</sdv>
 <smc>2</smc>
 <smd>16</smd>
 <smr>44100</smr>
