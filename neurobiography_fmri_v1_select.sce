@@ -12,7 +12,7 @@
 scenario = "neurobiography_fmri_v1_select";
 pcl_file = "neurobiography_fmri_v1_select.pcl";
 
-scenario_type = fMRI_emulation;  # fMRI_emulation, fMRI
+scenario_type = fMRI;  # fMRI_emulation, fMRI
 pulse_code = 255;  # id number for pulses
 scan_period = 1030;  # TR in msec -- if changing, make sure it is also modified in PCL file
 pulses_per_scan = 1;

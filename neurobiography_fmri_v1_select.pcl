@@ -25,13 +25,13 @@ int HAPPY_QID = 843;
 int SAD_QID = 844; 
 int VIVIDNESS_QID = 1182;
 int FREQ_REMEMBER_QID = 989;
-int NUM_MEMORIES_QID = 986;
+int NUM_MEMORIES_QID = 1293;
 int num_quest = 6;  # number of questions we are asking after each stim
 
 int nstims;  # 30
 int nruns = 2;
 int nstims_per_run = 12;  # 15
-int stims_btwn_breaks = 6;
+int stims_btwn_breaks = 8;
 int num_stims_since_last_break = 0;
 int stim_id;
 int istim = 0;;
@@ -44,8 +44,8 @@ double MAX_WIDTH = 1200.0;
 double scale_factor = 1.0;
 
 int pulse_val = 0;
-int num_scan_volumes = 300;  # 1560=26.78 minutes which should be enough for a set of 24 trials
-double TR = 1.03;  # 1.03 is the TR for the multiband acquisition
+int num_scan_volumes = 1560;  # 1560=26.78 minutes which should be enough for a set of 24 trials
+double TR = 1.0;  # 1.03 is the TR for the multiband acquisition
 double normative_time_per_trial = 60.0;
 double rest_dur = 30.0;  # leading rest duration in seconds, 60
 double final_dur = 30.0;  # final rest duration in seconds, 30
