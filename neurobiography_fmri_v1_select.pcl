@@ -32,7 +32,7 @@ int nstims;  # 30
 int nruns = 2;
 int nstims_per_run = 12;  # 15
 int stims_btwn_breaks = 8;
-int num_stims_since_last_break = 0;
+int num_stims_since_last_break;
 int stim_id;
 int istim = 0;;
 
@@ -119,6 +119,7 @@ begin
 
 	# Now we are ready to start
 	start_run.present();
+	num_stims_since_last_break = 0;
 	
 	int start_pulse_val = pulse_manager.main_pulse_count();
 	loop until pulse_val >= (num_rest_pulses+start_pulse_val) begin
