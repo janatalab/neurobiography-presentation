@@ -44,7 +44,7 @@ double MAX_WIDTH = 1200.0;
 double scale_factor = 1.0;
 
 int pulse_val = 0;
-int num_scan_volumes = 1560;  # 1560=26.78 minutes which should be enough for a set of 24 trials
+int num_scan_volumes = 600;  # 1560=26.78 minutes which should be enough for a set of 24 trials
 double TR = 1.0;  # 1.03 is the TR for the multiband acquisition
 double normative_time_per_trial = 60.0;
 double rest_dur = 30.0;  # leading rest duration in seconds, 60
