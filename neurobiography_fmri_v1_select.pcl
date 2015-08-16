@@ -3,12 +3,21 @@
 # 09/05 Petr Janata
 # 03/13/06 PJ Adapted from autobio_select_fmri_v1.pcl
 # 04/18/14 PJ Adapted from autobio_select_fmri_v2.pcl
+# 15Aug2015 PJ updated for followup/replication scanning sessions
 
 int DEBUG = 0;
 int DEBUG_PHOTOS = 0;
 int TRY_SCALING_PHOTOS = 0;
 
-# define variables
+#
+# Define variables
+#
+
+# experimentContext - this was added in August 2015 to support replication runs
+#		"initial_scanning_session" - setting for a subject's first set of fMRI runs
+#		"followup_scanning_session_1" - replication runs
+string experimentContext = "followup_scanning_session_1";  
+
 string matstr; 
 string subid = logfile.subject();  # this needs to be set dynamically
 string stim_str;
@@ -26,7 +35,13 @@ int SAD_QID = 844;
 int VIVIDNESS_QID = 1182;
 int FREQ_REMEMBER_QID = 989;
 int NUM_MEMORIES_QID = 1293;
-int num_quest = 6;  # number of questions we are asking after each stim
+int SPONTANEITY_QID = 987;
+
+if experimentContext == "followup_scanning_session_1" then
+	int num_quest = 5;
+else	
+	int num_quest = 6;  # number of questions we are asking after each stim
+end
 
 int nstims;  # 30
 int nruns = 2;
@@ -34,7 +49,7 @@ int nstims_per_run = 12;  # 15
 int stims_btwn_breaks = 8;
 int num_stims_since_last_break;
 int stim_id;
-int istim = 0;;
+int istim = 0;
 
 int currTrialIsPhoto = 0;
 double img_height;
@@ -102,6 +117,11 @@ matlab.initialize();
 # run the script that initializes the session and makes certain that we've initialized this
 # subject in the database for this experiment
 matstr = "presentation_subid = '" + subid + "';";
+term.print(matstr);
+matlab.run(matstr);
+
+# Set the experiment context variable
+matstr = "experimentContext = '" + experimentContext "';"'
 term.print(matstr);
 matlab.run(matstr);
 
@@ -223,9 +243,12 @@ begin
 			elseif iq == 4 then
 				make_vividness_judgment.present();
 				qid = VIVIDNESS_QID;
-			elseif iq == 5 then
+			elseif iq == 5 && experimentContext != "followup_scanning_session_1" then
 				make_freq_remember_judgment.present();
 				qid = FREQ_REMEMBER_QID;
+			elseif iq == 5 && experimentContext == "followup_scanning_session_1" then
+				make_spontaneity_judgment.present();
+				qid = SPONTANEITY_QID;				
 			elseif iq == 6 then
 				make_num_memories_judgment.present();
 				qid = NUM_MEMORIES_QID;				

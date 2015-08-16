@@ -64,6 +64,7 @@ sound {wavefile { filename = "sad.wav";}; attenuation=$cue_attenuation;} sad_snd
 sound {wavefile { filename = "vividness.wav";}; attenuation=$cue_attenuation;} vivid_snd;
 sound {wavefile { filename = "frequently_remembered.wav";}; attenuation=$cue_attenuation;} freq_remember_snd;
 sound {wavefile { filename = "number_of_memories.wav";}; attenuation=$cue_attenuation;} num_memories_snd;
+sound {wavefile { filename = "spontaneously.wav";}; attenuation=$cue_attenuation;} spontaneous_snd;
 sound {wavefile { filename = "eyes_closed.wav";}; attenuation=$cue_attenuation;} eyes_closed_snd;
 sound {wavefile { filename = "eyes_open.wav";}; attenuation=$cue_attenuation;} eyes_open_snd;
 sound {wavefile { filename = "photo_coming.wav";}; attenuation=$cue_attenuation;} photo_coming_snd;
@@ -246,6 +247,30 @@ trial
 		response_active = true;
 	};	
 } make_num_memories_judgment;
+
+trial
+{
+	trial_type = specific_response;
+	trial_duration = forever;
+	terminator_button = 2,3,4,5;
+	
+	start_delay = $stim_judge_delay;
+	
+	picture
+	{
+		text
+		{
+			caption="Spontaneous";
+		};
+		x=0; y=0;
+	};
+	
+	stimulus_event {
+		sound spontaneous_snd;
+		code = "spontaneity_cue";
+		response_active = true;
+	};	
+} make_spontaneity_judgment;
 
 trial
 {
