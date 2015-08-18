@@ -12,7 +12,7 @@
 scenario = "neurobiography_fmri_v1_select";
 pcl_file = "neurobiography_fmri_v1_select.pcl";
 
-scenario_type = fMRI;  # fMRI_emulation, fMRI
+scenario_type = fMRI_emulation;  # fMRI_emulation, fMRI
 pulse_code = 255;  # id number for pulses
 scan_period = 1030;  # TR in msec -- if changing, make sure it is also modified in PCL file
 pulses_per_scan = 1;
@@ -52,7 +52,7 @@ picture
 
 # Set various parameters
 $sample_duration = 30000;  # duration of musical excerpts = 31000 
-$cue_attenuation = 0.0;
+$cue_attenuation = 0.05;
 
 # Define some basic sounds we'll be using
 # The music_stim will be determined dynamically via PCL and the Matlab interface

@@ -23,6 +23,16 @@ string subid = logfile.subject();  # this needs to be set dynamically
 string stim_str;
 string resp_code_str;
 string stim_select_str;
+string selection_subid;
+
+# Check to see whether we are running with our testing subject ID, and if so,
+# define a subject ID just used for stimulus selection purposes
+if subid == "01ttf67011" then
+	selection_subid = "01mza80251";
+	DEBUG = 1;
+else
+	selection_subid = subid;
+end;
 
 string initialization_mfile = "neurobiography_fmri_init_session_v1";
 string selection_mfile = "neurobiography_fmri_v1_select_stim";
@@ -36,17 +46,18 @@ int VIVIDNESS_QID = 1182;
 int FREQ_REMEMBER_QID = 989;
 int NUM_MEMORIES_QID = 1293;
 int SPONTANEITY_QID = 987;
+int num_quest;
 
 if experimentContext == "followup_scanning_session_1" then
-	int num_quest = 5;
+	num_quest = 5;
 else	
-	int num_quest = 6;  # number of questions we are asking after each stim
-end
+	num_quest = 6;  # number of questions we are asking after each stim
+end;
 
 int nstims;  # 30
 int nruns = 2;
-int nstims_per_run = 12;  # 15
-int stims_btwn_breaks = 8;
+int nstims_per_run = 24;  # 15
+int stims_btwn_breaks = 8; # 8
 int num_stims_since_last_break;
 int stim_id;
 int istim = 0;
@@ -59,7 +70,7 @@ double MAX_WIDTH = 1200.0;
 double scale_factor = 1.0;
 
 int pulse_val = 0;
-int num_scan_volumes = 600;  # 1560=26.78 minutes which should be enough for a set of 24 trials
+int num_scan_volumes = 1560;  # 1560=26.78 minutes which should be enough for a set of 24 trials
 double TR = 1.0;  # 1.03 is the TR for the multiband acquisition
 double normative_time_per_trial = 60.0;
 double rest_dur = 30.0;  # leading rest duration in seconds, 60
@@ -80,6 +91,7 @@ int pre_poststim_delay = 2500;
 
 # define a Matlab workspace
 preset workspace matlab = new workspace("MATLAB2012a", true);
+
 
 #
 # Subfunctions
@@ -121,17 +133,22 @@ term.print(matstr);
 matlab.run(matstr);
 
 # Set the experiment context variable
-matstr = "experimentContext = '" + experimentContext "';"'
+matstr = "experimentContext = '" + experimentContext + "';";
 term.print(matstr);
 matlab.run(matstr);
 
+# Assert that we are not running in simulation mode (even though we might be using a testing subject id)
+matstr = "simulate = 0;";
+term.print(matstr+"\n");
+matlab.run(matstr);
+
 # Initialize the stimulus selection session
-term.print(initialization_mfile);
+term.print(initialization_mfile+"\n");
 matlab.run(initialization_mfile);
 
 # construct the Matlab string that we'll use for getting all of our stimuli
-stim_select_str = "[stim_id,wvf,img,wvf_fs,wvf_bps,height,width]="+selection_mfile+"(params,'" + subid + "');";
-term.print(stim_select_str);
+stim_select_str = "[stim_id,wvf,img,wvf_fs,wvf_bps,height,width]="+selection_mfile+"(params,'" + selection_subid + "');";
+term.print(stim_select_str+"\n");
 
 # Loop over the desired number of runs
 loop int irun=1 until irun > nruns
