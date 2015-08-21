@@ -67,7 +67,9 @@ double img_height;
 double img_width;
 double MAX_HEIGHT = 900.0;
 double MAX_WIDTH = 1200.0;
+int MAX_DURATION = 35000;
 double scale_factor = 1.0;
+int duration;
 
 int pulse_val = 0;
 int num_scan_volumes = 1560;  # 1560=26.78 minutes which should be enough for a set of 24 trials
@@ -147,7 +149,7 @@ term.print(initialization_mfile+"\n");
 matlab.run(initialization_mfile);
 
 # construct the Matlab string that we'll use for getting all of our stimuli
-stim_select_str = "[stim_id,wvf,img,wvf_fs,wvf_bps,height,width]="+selection_mfile+"(params,'" + selection_subid + "');";
+stim_select_str = "[stim_id,wvf,img,wvf_fs,wvf_bps,height,width,duration]="+selection_mfile+"(params,'" + selection_subid + "');";
 term.print(stim_select_str+"\n");
 
 # Loop over the desired number of runs
@@ -192,7 +194,13 @@ begin
 		stim_info_caption.redraw();	
 	
 		# set the onset time of this trial
-		curr_start_delay = random(min_onset_delay, max_onset_delay);		
+		curr_start_delay = random(min_onset_delay, max_onset_delay);
+		
+		# Specify the duration
+		duration = matlab.get_int_variable("duration")*1000;
+		if duration > MAX_DURATION then
+			duration = MAX_DURATION;
+		end;
 		
 		# Determine whether this is a photo trial or music trial
 		currTrialIsPhoto = matlab.get_int_variable("currTrialIsPhoto");
@@ -205,6 +213,9 @@ begin
 			# assign the stimulus waveform
 			matlab.get_wave_data("wvf", music_wvf);
 			music_event.set_event_code(stim_str);
+			
+			play_music.set_duration(duration);
+			
 			play_music.set_start_delay(curr_start_delay);
 			
 			# present the trial
